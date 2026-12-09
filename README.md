@@ -23,6 +23,33 @@ Melvyn B. Nathanson, Problems in additive number theory, VI: Sizes of sumsets of
 
 The original set has four distinct integer elements. A summand may be used more than once. Both the inner sumset size and the outer count discard duplicates. The bound $B_h$ includes its endpoint.
 
+## Source attribution
+
+Authors: Melvyn B. Nathanson
+
+Location: arXiv:2411.02365v5, §6, Problem 10, printed p. 16, final sentence asking for the cardinality of the set of sizes.
+
+Registration kind: `open-question`
+
+Melvyn B. Nathanson posed both questions in Problem 10. Theorem 5 of the source determines the double-sumset range, and Theorem 8 gives R_Z(3,4) = {10} ∪ [12,20]. The bounded-count answer used here follows from later work: Theorem 7 of arXiv:2603.15556v4 attributes the coordinate bound to Noah Kravitz and Melvyn B. Nathanson and cites Nathanson, J. Number Theory 281 (2026), 321–343. For h ≥ 2, every attainable size has a four-element representative in [0,N] with N < 256h³. Translating it to minimum zero preserves the size. Conversely every enumerated triple gives such an integer set. For h = 1 the only size is 4, also realized by {0,1,2,3}.
+
+Previous manuscript commit: `8cbe14a75cedfc999824ac71e61a3a4e5d70dce3`
+
+## 中文题面
+
+设 $h$ 为正整数。对四元整数集 $A\subseteq\mathbb Z$，令 $hA$ 为从 $A$ 中恰取 $h$ 个元素相加得到的所有和组成的集合，允许重复取同一个元素。令 $R_{\mathbb Z}(h,4)=\{|hA|:A\subseteq\mathbb Z,\ |A|=4\}$。第 10 题末问求 $|R_{\mathbb Z}(h,4)|$。
+
+令 $B_h=256h^3$。对每个满足 $1\le a<b<c\le B_h$ 的整数三元组，从 $S_0(a,b,c)=\{0\}$ 开始递推
+$$
+S_{j+1}=S_j\cup(S_j+a)\cup(S_j+b)\cup(S_j+c)\qquad(0\le j<h),
+$$
+其中 $S_j+u=\{s+u:s\in S_j\}$。对每个 $h\ge 1$，精确计数为
+$$
+|R_{\mathbb Z}(h,4)|=
+\bigl|\{\,|S_h(a,b,c)|:1\le a<b<c\le B_h\,\}\bigr|.
+$$
+计算右侧时，记录每个三元组得到的大小，然后将不同的记录值各计一次。
+
 [Portal preparation and Lean input](lean/preparation/portal-publication/README.md)
 
 # Lean4Human Proof Workspace
