@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "h = 1 时 R_Z(1,4) = {4}，故所问基数为 1。",
+      "clause": "problem10-final-question",
+      "conclusion": "Set.ncard 对集合中的 t 计数。同一个 t 有多个见证时只计一次。",
+      "definitions": "this set 是紧前一句的 R_Z(h,4)，集合元素是不同的和集大小 t。",
+      "dependencies": "原文 §1 的普通和集与 R_G 定义、第 16 页末句以及固定 Mathlib 的 Set.ncard。",
+      "hypotheses": "整数环境，A 的基数恰为 4，h 是正整数。",
+      "nonvacuity": "A = {0,1,2,3} 给出一个大小。四个非负重数之和为 h，故每个大小至多 C(h+3,3)，可达大小集合有限。",
+      "quantifiers": "每个固定 h 的基数问题，由 Lean 的全称量词对所有正 h 统一表达。",
+      "scope_and_credit": "题号 8292 对应 Nathanson 原文 §6 Problem 10 的第二问，原文题号为 10。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "最小 h 为 1。原集合允许负元，例如 {-2,-1,0,1}。",
+      "clause": "positive-h-four-integers",
+      "conclusion": "四元整数集和四元整数 Finset 一一对应，两侧所采用的见证范围一致。",
+      "definitions": "A.card = 4 表示恰有四个互异的整数，(nsmulRec h A).card = t 记录其普通和集大小。",
+      "dependencies": "原文第 1 页的正整数约定、第 1–2 页的定义和 Finset 的集合语义。",
+      "hypotheses": "唯一的 h 前提是 0 < h。左侧 A 的元素取任意整数，正坐标条件用于右侧代表。",
+      "nonvacuity": "每个正 h 都可取 {0,1,2,3} 或其平移。",
+      "quantifiers": "∀ h : ℕ, 0 < h 后对任一 t 检查是否存在 A : Finset ℤ。",
+      "scope_and_credit": "采用 Nathanson 第 10 题固定 k = 4 的整数域。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "S₀ = {0}。h = 1 时 S₁ 恰是四元集合。每步选零依然恰加一项。",
+      "clause": "sumset-recurrence",
+      "conclusion": "S_{j+1} 为 S_j、S_j+a、S_j+b、S_j+c 的并。归纳得 S_h = h{0,a,b,c}。",
+      "definitions": "Pointwise 的 Finset 零是 {0}，逐点加法收集每个可能的两项之和。nsmulRec h (insert 0 T) 从该零元递推。",
+      "dependencies": "固定 Mathlib Pointwise 的逐点零、逐点加法和 nsmulRec 的自然数递推。",
+      "hypotheses": "T = {a,b,c} 且 0 不属于 T，因此 insert 0 T 给出四元集合。",
+      "nonvacuity": "每次都可选零，所以 0 ∈ S_j。不同表示产生的同一个整数只计一次。",
+      "quantifiers": "对每个合法三元组及每个 0 ≤ j < h 迭代。",
+      "scope_and_credit": "递推是原文普通 h 重和集定义在四元规范代表上的展开。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "h = 1 使用 {0,1,2,3} 单独覆盖。允许坐标等于 256h³，所得大小仍属于原集合。",
+      "clause": "bounded-representatives",
+      "conclusion": "平移给出 h(B−m) = hB−hm，保留大小。严格递增的三个正坐标属于 Lean 闭区间。反向每个 T 都给出四个不同的整数。",
+      "definitions": "Finset.Icc 取包含两端的整数区间。powersetCard 3 取三元子集，insert 0 T 补入最小元。",
+      "dependencies": "综述 arXiv:2603.15556v4 §7 定理 7、平移恒等式、固定 Mathlib 的 Finset.Icc 和 powersetCard。",
+      "hypotheses": "综述 §7 设 h,k ≥ 2。在 k = 4 时 N < 4(4h)^3 = 256h³。将 [0,N] 内的代表减去其最小元 m，仍落在 [0,N] 内。",
+      "nonvacuity": "区间至少包含 1、2、3，候选族对每个正 h 都有元素。",
+      "quantifiers": "h ≥ 2 固定 k = 4 时，每个可达 t 都有一个有界代表。任一个枚举三元组也都允许。",
+      "scope_and_credit": "综述定理前一段将 4(4h)^(k−1) 归功于 Noah Kravitz 与 Melvyn B. Nathanson，定理标题引用 Nathanson [20]。预印本 arXiv:2505.20998v2 §5 定理 8 的 4(8h)^(k−1) 也注明与 Kravitz 合作，且其条件为 h,k ≥ 3，N 用 [0,N−1] 定义。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "h = 1、2、3 时分别得到 1、4、10。h = 3 的 11 缺失，单由两端界不能取得中间所有大小。",
+      "clause": "exact-distinct-count",
+      "conclusion": "每个可达大小有枚举代表，每个枚举大小原本可达。两边大小集合相等，故基数相等。",
+      "definitions": "左侧 Set.ncard 数不同 t。右侧 .image 先取得不同的内部 .card，再以外层 .card 计数。",
+      "dependencies": "递推、整数区间、三元子集、大小的像集去重、可达大小的代表定理和有限集合的基数。",
+      "hypotheses": "普通和集允许重复选取，两个计数都按集合去重。有界归一化对 h ≥ 2 应用综述，h = 1 由直接见证覆盖。",
+      "nonvacuity": "固定 h 时两侧都包括 3h+1，并且至多有 C(h+3,3) 种正大小。等差数列与 b = h+1 的 {0,1,b,b²} 分别实现最小和最大大小。",
+      "quantifiers": "∀ h : ℕ, 0 < h。等式两侧分别遍历所有四元整数集和每个有界三元组。",
+      "scope_and_credit": "精确有限计数回答 Nathanson 的末问。Nathanson 原文定理 1–2 证明普通和集的两端界。综述 §5 式 (2) 分别将下端取等说明为等差数列，上端取等说明为 B_h 集合。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "h = 1 是正整数范围的最小值。h = 0 仅出现在和集递推的起始步。",
+      "clause": "h-equals-one",
+      "conclusion": "左侧大小集合与右侧像集均为 {4}，两侧基数都为 1。",
+      "definitions": "重复逐点加一次为 1A = A。右侧 Finset.image 将所有三元组的输出合为 {4}。",
+      "dependencies": "原文式 (6) 及 §5 的 R_G(1,k) = {k}，以及 1A = A 的直接计算。",
+      "hypotheses": "B₁ = 256，1、2、3 均在闭区间中。",
+      "nonvacuity": "{0,1,2,3} 同时是未限制范围与有界范围的四元见证。",
+      "quantifiers": "取全称命题的 h = 1 特例。每个合法四元集合都给出同一个 t。",
+      "scope_and_credit": "h = 1 对应 Nathanson 原文已列出的平凡情形。",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "4fd0b7b6d6a5748554839c7a222ae99827229057549542a51e9d2e7ba34e3f24",
+  "repository": "lean4human/L4H-20261209-110754-8292-NathansonFourIntegerSumsetRangeCardinality",
+  "reviewer_operation": "site-review-LA0uXcuoxfiWJcNMxGg6yBKUWYKCNzOXiNpNlUS20v4",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "原文第 1 页固定 h 为正整数并允许重复选取，第 2 页定义 R_G(h,k)，第 16 页 §6 Problem 10 先询问 R_Z(h,4) 本身，再以 “What is the cardinality of this set?” 询问该集合的基数。第 3 页式 (6) 及第 11 页 §5 给出 h = 1 的平凡情形。定理 5（第 8–9 页）的首个公式与证明给出 h = 2 的 [7,10]。附带见证行印有受限和集帽号，普通和集范围由定理等式、证明和四组直接见证确认。定理 7（第 12–13 页）排除 11，定理 8（第 14 页式 (21)）构造出 h = 3 的 {10} ∪ [12,20]。原文定理 2 式 (8)、(10) 给出端点 3h+1 和 C(h+3,3)，上下端点分别由等差数列和唯一重数表示达到。综述第 6 页 §7 定理 7 在 h,k ≥ 2 下保证对每个可达大小存在 [0,N] 内的 k 元代表，其中 N < 4(4h)^(k−1)。k = 4 给出 256h³，平移到最小元为零使三个正坐标仍满足上界。每个有界三元组给出的大小反向属于原集合。h = 1 由 1A = A 和有界见证直接覆盖。因此外层基数等式由两边大小集合相等得到。综述明确归功于 Kravitz 与 Nathanson，条目 [20] 为正式期刊书目。冻结的 arXiv:2505.20998v2 §5 定理 8 采用 [0,N−1] 并在 h,k ≥ 3 下印出 4(8h)^(k−1)，同节开头也归功于与 Kravitz 的合作。256h³ 的直接文献定位为冻结综述定理 7。",
+  "source_digest": "33124e93bc5696d2e4ff6e4460edb24c52bb060bf3e9929965c31f7548a94c87",
+  "target_id": "proposition"
+}

@@ -24,6 +24,30 @@
           "value": "该计数式用显式的三次坐标上界，将每个正整数 h 所对应的不同和集大小数目化为精确的有限计算。"
         }
       },
+      "review": {
+        "boundary_cases": "h = 1 时 1A = A，两侧大小集合都是 {4}。h = 2 的大小集合是 [7,10]，外层计数为 4。h = 3 的大小集合是 {10} ∪ [12,20]，外层计数为 10。j = 0 只用来初始化递推。闭端点 256h³ 包含所有满足综述严格界的代表，端点上的额外三元组也各自给出合法大小。",
+        "correspondence": {
+          "conclusion": "对每个正 h，Set.ncard 计出所有可达和集大小，等于有界三元组产生的不同大小个数。Finset.image 合并重复大小，外层 .card 随后计数。",
+          "correspondence": "定义 A₀ = {0,a,b,c}。S₀ = {0}，且 S_{j+1} = S_j + A₀，故 S_j = jA₀。对 h ≥ 2，每个原集合的大小都有 [0,N] 内的代表 B，N < 256h³。取 m = min B 后，h(B−m) = hB−hm，故同一大小由枚举中的三元组取得。反向由每个枚举四元集直接给出。",
+          "definitions": "原文第 1–2 页定义 hA 为恰好 h 个可重复选择的元素之和组成的集合，并定义 R_G(h,k)。固定 G = ℤ 和 k = 4 后，Lean 用 Finset ℤ 表示有限整数集合，用 nsmulRec h A 表示 h 重逐点和，用集合推导式收集可达的自然数大小。",
+          "hypotheses": "h 是任意正整数。A 是任意四元整数集，可以含负数或零。用于枚举的三元组为整数且满足 1 ≤ a < b < c ≤ 256h³，加入零后的元素互异。综述坐标定理要求 h ≥ 2、k ≥ 2，应用时 k = 4。",
+          "reviewer": "site-review-LA0uXcuoxfiWJcNMxGg6yBKUWYKCNzOXiNpNlUS20v4",
+          "scope": "题号 8292 的审核覆盖 Problem 10 末句的精确有限计数、全部正整数 h、有限代表的来源及归功，以及 README 和 Lean 命题的语义对应。",
+          "source_statement": "arXiv:2411.02365v5 §6 Problem 10，印刷第 16 页末句 “What is the cardinality of this set?”。this set 指紧前一句的 R_Z(h,4)。"
+        },
+        "dependencies": "数学依赖为原文第 1–2 页的定义、定理 1–2 的普通和集界、定理 5 与 8 的小参数结果，以及综述 §7 定理 7 的坐标界与平移恒等式。Lean 使用固定 Mathlib 的 Pointwise 零与加法、整数 Finset.Icc、Finset.powersetCard、Finset.image 和 Set.ncard。所附预印本 v2 的较弱界提供来源沿革。",
+        "domains": "h 和大小 t 属于 ℕ，h > 0。A 是四元 Finset ℤ。有界区间是闭整数区间 [1,256(h : ℤ)^3]，powersetCard 3 表示三个不同的正整数，按升序恰对应一组三元组。原集合允许任意整数。",
+        "evidence": {
+          "audit_sha256": "b5b01d4e3dab38b79a8dfec8d997857417bbe29b79693b3200d86f6f2e3eeecd",
+          "owner_pull_request": 1,
+          "proposal_sha256": "4fd0b7b6d6a5748554839c7a222ae99827229057549542a51e9d2e7ba34e3f24"
+        },
+        "nonvacuity": "对每个 h ≥ 1，256h³ ≥ 256，因此 {0,1,2,3} 同时见证两侧非空并给出 |hA| = 3h+1。令 b = h+1，{0,1,b,b²} 同样在界内，三位 b 进制记录三个非零元素的重数，零补足 h 项，故取到上界 C(h+3,3)。每个大小都是有限的，且大小集合包含在 [3h+1,C(h+3,3)]，Set.ncard 取通常有限基数。",
+        "preparer": "site-publication-d58c1f1dc00f1934ae6512036103816bb255d65e",
+        "reviewer": "site-review-LA0uXcuoxfiWJcNMxGg6yBKUWYKCNzOXiNpNlUS20v4",
+        "source_sha256": "33124e93bc5696d2e4ff6e4460edb24c52bb060bf3e9929965c31f7548a94c87",
+        "target_digest": "288224b5f7856456dd9e8774870e9bef9845a7b27e53c15d8aba29400723678e"
+      },
       "source": {
         "authors": [
           "Melvyn B. Nathanson"
@@ -34,7 +58,7 @@
         "revision": "d58c1f1dc00f1934ae6512036103816bb255d65e",
         "sha256": "33124e93bc5696d2e4ff6e4460edb24c52bb060bf3e9929965c31f7548a94c87"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "288224b5f7856456dd9e8774870e9bef9845a7b27e53c15d8aba29400723678e"
     }
   }

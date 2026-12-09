@@ -1,0 +1,105 @@
+{
+  "clauses": [
+    {
+      "excerpt": "The final question of Problem 10 asks for $|R_{\\mathbb Z}(h,4)|$.",
+      "id": "problem10-final-question",
+      "lean_fragment": "Set.ncard {t : ℕ | ∃ A : Finset ℤ, A.card = 4 ∧ (nsmulRec h A).card = t}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $h$ be a positive integer. For a four-element set $A\\subseteq\\mathbb Z$, write $hA$ for the set of sums of exactly $h$ elements of $A$, allowing repetition. Let $R_{\\mathbb Z}(h,4)=\\{|hA|:A\\subseteq\\mathbb Z,\\ |A|=4\\}$.",
+      "id": "positive-h-four-integers",
+      "lean_fragment": "  ∀ h : ℕ, 0 < h →\n    Set.ncard {t : ℕ | ∃ A : Finset ℤ, A.card = 4 ∧ (nsmulRec h A).card = t} =",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Put $B_h=256h^3$. For each triple $1\\le a<b<c\\le B_h$, start with $S_0(a,b,c)=\\{0\\}$ and compute\n$$\nS_{j+1}=S_j\\cup(S_j+a)\\cup(S_j+b)\\cup(S_j+c)\\qquad(0\\le j<h),\n$$\nwhere $S_j+u=\\{s+u:s\\in S_j\\}$.",
+      "id": "sumset-recurrence",
+      "lean_fragment": "    (fun T => (nsmulRec h (insert 0 T)).card)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For h ≥ 2, every attainable size has a four-element representative in [0,N] with N < 256h³. Translating it to minimum zero preserves the size. Conversely every enumerated triple gives such an integer set.",
+      "id": "bounded-representatives",
+      "lean_fragment": "def nathansonBoundedFourIntegerCounts (h : ℕ) : Finset ℕ :=\n  ((Finset.Icc (1 : ℤ) (256 * (h : ℤ) ^ 3)).powersetCard 3).image\n    (fun T => (nsmulRec h (insert 0 T)).card)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The exact count for every $h\\ge 1$ is\n$$\n|R_{\\mathbb Z}(h,4)|=\n\\bigl|\\{\\,|S_h(a,b,c)|:1\\le a<b<c\\le B_h\\,\\}\\bigr|.\n$$\nThe right side is computed by recording the size from each triple and counting each distinct recorded size once.",
+      "id": "exact-distinct-count",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ h : ℕ, 0 < h →\n    Set.ncard {t : ℕ | ∃ A : Finset ℤ, A.card = 4 ∧ (nsmulRec h A).card = t} =\n      (nathansonBoundedFourIntegerCounts h).card",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For h = 1 the only size is 4, also realized by {0,1,2,3}.",
+      "id": "h-equals-one",
+      "lean_fragment": "  ∀ h : ℕ, 0 < h →\n    Set.ncard {t : ℕ | ∃ A : Finset ℤ, A.card = 4 ∧ (nsmulRec h A).card = t} =\n      (nathansonBoundedFourIntegerCounts h).card",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-d58c1f1dc00f1934ae6512036103816bb255d65e",
+  "reading": {
+    "en": {
+      "contribution": "The formula computes the exact count by recording distinct h-fold sumset sizes from sets {0,a,b,c} with 1 ≤ a < b < c ≤ 256h³. The sumset recurrence starts at {0} and advances by adding one element of the set. For h ≥ 2 the survey’s coordinate bound and translation supply a representative for every attainable size. Every enumerated set is itself admissible. At h = 1 both collections of sizes equal {4}.",
+      "credit": "Melvyn B. Nathanson posed Problem 10 in arXiv:2411.02365v5, §6, p. 16. His Theorems 5 and 8 give R_Z(2,4) = [7,10] and R_Z(3,4) = {10} ∪ [12,20], and §5 records R_Z(1,4) = {4}. His Theorem 2 gives both sharp size bounds 3h+1 and binomial(h+3,3). The lower endpoint comes from arithmetic progressions and the upper endpoint from base-power sets with unique sums of h terms up to permutation, as also described in arXiv:2603.15556v4, §5, p. 4, equation (2). That survey credits the coordinate bound jointly to Noah Kravitz and Melvyn B. Nathanson in the paragraph preceding §7 Theorem 7, p. 6. Its coordinate bound 4(4h)^(k−1) yields 256h³ at k = 4. Its [20] resolves to Nathanson, J. Number Theory 281 (2026), 321–343. The supplied earlier arXiv:2505.20998v2, §5, pp. 13–16, separately acknowledges work with Kravitz and prints the weaker bound 4(8h)^(k−1) in Theorem 8, for h,k ≥ 3 and with interval convention [0,N−1].",
+      "motivation": "For a fixed positive integer h, how many different cardinalities can occur when h elements are added with repetition from a four-element set of integers? This is the final sentence of Nathanson’s Problem 10.",
+      "statement": "Let $h$ be a positive integer. For a four-element set $A\\subseteq\\mathbb Z$, write $hA$ for the set of sums of exactly $h$ elements of $A$, allowing repetition. Let $R_{\\mathbb Z}(h,4)=\\{|hA|:A\\subseteq\\mathbb Z,\\ |A|=4\\}$. The final question of Problem 10 asks for $|R_{\\mathbb Z}(h,4)|$.\n\nPut $B_h=256h^3$. For each triple $1\\le a<b<c\\le B_h$, start with $S_0(a,b,c)=\\{0\\}$ and compute\n$$\nS_{j+1}=S_j\\cup(S_j+a)\\cup(S_j+b)\\cup(S_j+c)\\qquad(0\\le j<h),\n$$\nwhere $S_j+u=\\{s+u:s\\in S_j\\}$. The exact count for every $h\\ge 1$ is\n$$\n|R_{\\mathbb Z}(h,4)|=\n\\bigl|\\{\\,|S_h(a,b,c)|:1\\le a<b<c\\le B_h\\,\\}\\bigr|.\n$$\nThe right side is computed by recording the size from each triple and counting each distinct recorded size once.",
+      "title": "Nathanson’s Problem 10 on the number of h-fold sumset sizes for four integers"
+    },
+    "zh": {
+      "contribution": "公式枚举满足 1 ≤ a < b < c ≤ 256h³ 的整数三元组，为每个 {0,a,b,c} 从 {0} 开始逐步加上一项，记录 h 重和集的大小，再对不同大小计数。h ≥ 2 时，综述的坐标上界和平移给出每个可达大小的有界代表。每个枚举集合也都是合法的四元整数集。h = 1 时两边的大小集合都是 {4}。",
+      "credit": "Melvyn B. Nathanson 在 arXiv:2411.02365v5 第 16 页 §6 第 10 题提出末问。原文 §5 记载 R_Z(1,4) = {4}，定理 5 和 8 分别给出 R_Z(2,4) = [7,10] 和 R_Z(3,4) = {10} ∪ [12,20]。原文定理 2 给出最小大小 3h+1 和最大大小二项式系数 C(h+3,3)，分别由等差数列和 h 项和在忽略排列后唯一的幂次集合取到。综述 arXiv:2603.15556v4 第 4 页 §5 式 (2) 也给出这两个端点及取等来源。该综述第 6 页 §7 定理 7 前一段将坐标上界归功于 Noah Kravitz 与 Melvyn B. Nathanson。定理中的 4(4h)^(k−1) 在 k = 4 时为 256h³，条目 [20] 指向 Nathanson, J. Number Theory 281 (2026), 321–343。所附较早的 arXiv:2505.20998v2 第 13–16 页 §5 也注明与 Kravitz 合作，其定理 8 在 h,k ≥ 3 下给出较弱的 4(8h)^(k−1)，采用 [0,N−1] 约定。",
+      "motivation": "固定一个正整数 h。从四个不同的整数中恰取 h 项相加，允许重复选取。随着四元集合变化，所得和集一共有多少种不同的大小？这是 Nathanson 第 10 题的末问。",
+      "statement": "设 $h$ 为正整数。对四元整数集 $A\\subseteq\\mathbb Z$，令 $hA$ 为从 $A$ 中恰取 $h$ 个元素相加得到的所有和组成的集合，允许重复取同一个元素。令 $R_{\\mathbb Z}(h,4)=\\{|hA|:A\\subseteq\\mathbb Z,\\ |A|=4\\}$。第 10 题末问求 $|R_{\\mathbb Z}(h,4)|$。\n\n令 $B_h=256h^3$。对每个满足 $1\\le a<b<c\\le B_h$ 的整数三元组，从 $S_0(a,b,c)=\\{0\\}$ 开始递推\n$$\nS_{j+1}=S_j\\cup(S_j+a)\\cup(S_j+b)\\cup(S_j+c)\\qquad(0\\le j<h),\n$$\n其中 $S_j+u=\\{s+u:s\\in S_j\\}$。对每个 $h\\ge 1$，精确计数为\n$$\n|R_{\\mathbb Z}(h,4)|=\n\\bigl|\\{\\,|S_h(a,b,c)|:1\\le a<b<c\\le B_h\\,\\}\\bigr|.\n$$\n计算右侧时，记录每个三元组得到的大小，然后将不同的记录值各计一次。",
+      "title": "Nathanson 第 10 题末问：四元整数集的 h 重和集有多少种大小"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-110754-8292-NathansonFourIntegerSumsetRangeCardinality",
+  "review_scope": {
+    "boundary_cases": "h = 1 时 1A = A，两侧大小集合都是 {4}。h = 2 的大小集合是 [7,10]，外层计数为 4。h = 3 的大小集合是 {10} ∪ [12,20]，外层计数为 10。j = 0 只用来初始化递推。闭端点 256h³ 包含所有满足综述严格界的代表，端点上的额外三元组也各自给出合法大小。",
+    "correspondence": {
+      "conclusion": "对每个正 h，Set.ncard 计出所有可达和集大小，等于有界三元组产生的不同大小个数。Finset.image 合并重复大小，外层 .card 随后计数。",
+      "correspondence": "定义 A₀ = {0,a,b,c}。S₀ = {0}，且 S_{j+1} = S_j + A₀，故 S_j = jA₀。对 h ≥ 2，每个原集合的大小都有 [0,N] 内的代表 B，N < 256h³。取 m = min B 后，h(B−m) = hB−hm，故同一大小由枚举中的三元组取得。反向由每个枚举四元集直接给出。",
+      "definitions": "原文第 1–2 页定义 hA 为恰好 h 个可重复选择的元素之和组成的集合，并定义 R_G(h,k)。固定 G = ℤ 和 k = 4 后，Lean 用 Finset ℤ 表示有限整数集合，用 nsmulRec h A 表示 h 重逐点和，用集合推导式收集可达的自然数大小。",
+      "hypotheses": "h 是任意正整数。A 是任意四元整数集，可以含负数或零。用于枚举的三元组为整数且满足 1 ≤ a < b < c ≤ 256h³，加入零后的元素互异。综述坐标定理要求 h ≥ 2、k ≥ 2，应用时 k = 4。",
+      "reviewer": "site-review-LA0uXcuoxfiWJcNMxGg6yBKUWYKCNzOXiNpNlUS20v4",
+      "scope": "题号 8292 的审核覆盖 Problem 10 末句的精确有限计数、全部正整数 h、有限代表的来源及归功，以及 README 和 Lean 命题的语义对应。",
+      "source_statement": "arXiv:2411.02365v5 §6 Problem 10，印刷第 16 页末句 “What is the cardinality of this set?”。this set 指紧前一句的 R_Z(h,4)。"
+    },
+    "dependencies": "数学依赖为原文第 1–2 页的定义、定理 1–2 的普通和集界、定理 5 与 8 的小参数结果，以及综述 §7 定理 7 的坐标界与平移恒等式。Lean 使用固定 Mathlib 的 Pointwise 零与加法、整数 Finset.Icc、Finset.powersetCard、Finset.image 和 Set.ncard。所附预印本 v2 的较弱界提供来源沿革。",
+    "domains": "h 和大小 t 属于 ℕ，h > 0。A 是四元 Finset ℤ。有界区间是闭整数区间 [1,256(h : ℤ)^3]，powersetCard 3 表示三个不同的正整数，按升序恰对应一组三元组。原集合允许任意整数。",
+    "nonvacuity": "对每个 h ≥ 1，256h³ ≥ 256，因此 {0,1,2,3} 同时见证两侧非空并给出 |hA| = 3h+1。令 b = h+1，{0,1,b,b²} 同样在界内，三位 b 进制记录三个非零元素的重数，零补足 h 项，故取到上界 C(h+3,3)。每个大小都是有限的，且大小集合包含在 [3h+1,C(h+3,3)]，Set.ncard 取通常有限基数。",
+    "preparer": "site-publication-d58c1f1dc00f1934ae6512036103816bb255d65e",
+    "reviewer": "site-review-LA0uXcuoxfiWJcNMxGg6yBKUWYKCNzOXiNpNlUS20v4",
+    "source_sha256": "33124e93bc5696d2e4ff6e4460edb24c52bb060bf3e9929965c31f7548a94c87",
+    "target_digest": "288224b5f7856456dd9e8774870e9bef9845a7b27e53c15d8aba29400723678e"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Melvyn B. Nathanson"
+    ],
+    "locator": "arXiv:2411.02365v5, §6, Problem 10, printed p. 16, final sentence asking for the cardinality of the set of sizes.",
+    "path": "README.md",
+    "prior_credit": "Melvyn B. Nathanson posed both questions in Problem 10. Theorem 5 of the source determines the double-sumset range, and Theorem 8 gives R_Z(3,4) = {10} ∪ [12,20]. The bounded-count answer used here follows from later work: Theorem 7 of arXiv:2603.15556v4 attributes the coordinate bound to Noah Kravitz and Melvyn B. Nathanson and cites Nathanson, J. Number Theory 281 (2026), 321–343. For h ≥ 2, every attainable size has a four-element representative in [0,N] with N < 256h³. Translating it to minimum zero preserves the size. Conversely every enumerated triple gives such an integer set. For h = 1 the only size is 4, also realized by {0,1,2,3}.",
+    "revision": "d58c1f1dc00f1934ae6512036103816bb255d65e",
+    "sha256": "33124e93bc5696d2e4ff6e4460edb24c52bb060bf3e9929965c31f7548a94c87"
+  },
+  "source_digest": "33124e93bc5696d2e4ff6e4460edb24c52bb060bf3e9929965c31f7548a94c87",
+  "sources": {
+    "README.md": {
+      "sha256": "33124e93bc5696d2e4ff6e4460edb24c52bb060bf3e9929965c31f7548a94c87"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Algebra.Group.Pointwise.Finset.Basic\nimport Mathlib.Data.Finset.Powerset\nimport Mathlib.Data.Int.Interval\nimport Mathlib.Data.Set.Card\n\nopen scoped Pointwise\n\n/-- Compute the distinct counts on four-element sets with minimum zero and\nlargest element at most `256 * h³`. -/\ndef nathansonBoundedFourIntegerCounts (h : ℕ) : Finset ℕ :=\n  ((Finset.Icc (1 : ℤ) (256 * (h : ℤ) ^ 3)).powersetCard 3).image\n    (fun T => (nsmulRec h (insert 0 T)).card)\n\n/-- The cardinality part of Problem 10, expressed as a bounded count. -/\ndef wishpool_target_prop : Prop :=\n  ∀ h : ℕ, 0 < h →\n    Set.ncard {t : ℕ | ∃ A : Finset ℤ, A.card = 4 ∧ (nsmulRec h A).card = t} =\n      (nathansonBoundedFourIntegerCounts h).card\n",
+    "state": "preparing",
+    "target_digest": "288224b5f7856456dd9e8774870e9bef9845a7b27e53c15d8aba29400723678e"
+  },
+  "target_id": "proposition"
+}
