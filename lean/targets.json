@@ -9,5 +9,33 @@
   "harness_revision": "3c7feca4c5b3db77c2eb837228d8c3240ce17095",
   "repository": "lean4human/L4H-20261209-110754-8292-NathansonFourIntegerSumsetRangeCardinality",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "written-result",
+      "reading": {
+        "en": {
+          "statement": "Let $h$ be a positive integer. For a four-element set $A\\subseteq\\mathbb Z$, write $hA$ for the set of sums of exactly $h$ elements of $A$, allowing repetition. Let $R_{\\mathbb Z}(h,4)=\\{|hA|:A\\subseteq\\mathbb Z,\\ |A|=4\\}$. The final question of Problem 10 asks for $|R_{\\mathbb Z}(h,4)|$.\n\nPut $B_h=256h^3$. For each triple $1\\le a<b<c\\le B_h$, start with $S_0(a,b,c)=\\{0\\}$ and compute\n$$\nS_{j+1}=S_j\\cup(S_j+a)\\cup(S_j+b)\\cup(S_j+c)\\qquad(0\\le j<h),\n$$\nwhere $S_j+u=\\{s+u:s\\in S_j\\}$. The exact count for every $h\\ge 1$ is\n$$\n|R_{\\mathbb Z}(h,4)|=\n\\bigl|\\{\\,|S_h(a,b,c)|:1\\le a<b<c\\le B_h\\,\\}\\bigr|.\n$$\nThe right side is computed by recording the size from each triple and counting each distinct recorded size once.",
+          "title": "Nathanson’s Problem 10 on the number of h-fold sumset sizes for four integers",
+          "value": "The bounded count determines the exact number of different sizes for every positive h by a finite computation with an explicit cubic coordinate cutoff."
+        },
+        "zh": {
+          "statement": "设 $h$ 为正整数。对四元整数集 $A\\subseteq\\mathbb Z$，令 $hA$ 为从 $A$ 中恰取 $h$ 个元素相加得到的所有和组成的集合，允许重复取同一个元素。令 $R_{\\mathbb Z}(h,4)=\\{|hA|:A\\subseteq\\mathbb Z,\\ |A|=4\\}$。第 10 题末问求 $|R_{\\mathbb Z}(h,4)|$。\n\n令 $B_h=256h^3$。对每个满足 $1\\le a<b<c\\le B_h$ 的整数三元组，从 $S_0(a,b,c)=\\{0\\}$ 开始递推\n$$\nS_{j+1}=S_j\\cup(S_j+a)\\cup(S_j+b)\\cup(S_j+c)\\qquad(0\\le j<h),\n$$\n其中 $S_j+u=\\{s+u:s\\in S_j\\}$。对每个 $h\\ge 1$，精确计数为\n$$\n|R_{\\mathbb Z}(h,4)|=\n\\bigl|\\{\\,|S_h(a,b,c)|:1\\le a<b<c\\le B_h\\,\\}\\bigr|.\n$$\n计算右侧时，记录每个三元组得到的大小，然后将不同的记录值各计一次。",
+          "title": "Nathanson 第 10 题末问：四元整数集的 h 重和集有多少种大小",
+          "value": "该计数式用显式的三次坐标上界，将每个正整数 h 所对应的不同和集大小数目化为精确的有限计算。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Melvyn B. Nathanson"
+        ],
+        "locator": "arXiv:2411.02365v5, §6, Problem 10, final sentence, printed p. 16. The uniform bound used for the finite answer is stated in arXiv:2603.15556v4, §7, Theorem 7, printed p. 6.",
+        "path": "README.md",
+        "prior_credit": "Melvyn B. Nathanson posed the counting question. The coordinate bound credited to Noah Kravitz and Melvyn B. Nathanson gives a four-element realization inside [0,256h³] for each attainable size when h ≥ 2. Subtracting its minimum preserves the sumset size and puts the realization among the enumerated triples. Every enumerated triple gives a four-element set, and the displayed recurrence computes its iterated sumset. For h = 1 all sizes are 4, including the size from the triple (1,2,3).",
+        "revision": "8cbe14a75cedfc999824ac71e61a3a4e5d70dce3",
+        "sha256": "15dc9ba66067bae1b56f03677bbca21dd35352c063a151abb49d08a245446de1"
+      },
+      "state": "preparing",
+      "target_digest": "288224b5f7856456dd9e8774870e9bef9845a7b27e53c15d8aba29400723678e"
+    }
+  }
 }
