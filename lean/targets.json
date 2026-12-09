@@ -11,7 +11,7 @@
   "schema": "mathesis.paper-targets.v1",
   "targets": {
     "proposition": {
-      "kind": "written-result",
+      "kind": "open-question",
       "reading": {
         "en": {
           "statement": "Let $h$ be a positive integer. For a four-element set $A\\subseteq\\mathbb Z$, write $hA$ for the set of sums of exactly $h$ elements of $A$, allowing repetition. Let $R_{\\mathbb Z}(h,4)=\\{|hA|:A\\subseteq\\mathbb Z,\\ |A|=4\\}$. The final question of Problem 10 asks for $|R_{\\mathbb Z}(h,4)|$.\n\nPut $B_h=256h^3$. For each triple $1\\le a<b<c\\le B_h$, start with $S_0(a,b,c)=\\{0\\}$ and compute\n$$\nS_{j+1}=S_j\\cup(S_j+a)\\cup(S_j+b)\\cup(S_j+c)\\qquad(0\\le j<h),\n$$\nwhere $S_j+u=\\{s+u:s\\in S_j\\}$. The exact count for every $h\\ge 1$ is\n$$\n|R_{\\mathbb Z}(h,4)|=\n\\bigl|\\{\\,|S_h(a,b,c)|:1\\le a<b<c\\le B_h\\,\\}\\bigr|.\n$$\nThe right side is computed by recording the size from each triple and counting each distinct recorded size once.",
@@ -28,11 +28,11 @@
         "authors": [
           "Melvyn B. Nathanson"
         ],
-        "locator": "arXiv:2411.02365v5, §6, Problem 10, final sentence, printed p. 16. The uniform bound used for the finite answer is stated in arXiv:2603.15556v4, §7, Theorem 7, printed p. 6.",
+        "locator": "arXiv:2411.02365v5, §6, Problem 10, printed p. 16, final sentence asking for the cardinality of the set of sizes.",
         "path": "README.md",
-        "prior_credit": "Melvyn B. Nathanson posed the counting question. The coordinate bound credited to Noah Kravitz and Melvyn B. Nathanson gives a four-element realization inside [0,256h³] for each attainable size when h ≥ 2. Subtracting its minimum preserves the sumset size and puts the realization among the enumerated triples. Every enumerated triple gives a four-element set, and the displayed recurrence computes its iterated sumset. For h = 1 all sizes are 4, including the size from the triple (1,2,3).",
-        "revision": "8cbe14a75cedfc999824ac71e61a3a4e5d70dce3",
-        "sha256": "15dc9ba66067bae1b56f03677bbca21dd35352c063a151abb49d08a245446de1"
+        "prior_credit": "Melvyn B. Nathanson posed both questions in Problem 10. Theorem 5 of the source determines the double-sumset range, and Theorem 8 gives R_Z(3,4) = {10} ∪ [12,20]. The bounded-count answer used here follows from later work: Theorem 7 of arXiv:2603.15556v4 attributes the coordinate bound to Noah Kravitz and Melvyn B. Nathanson and cites Nathanson, J. Number Theory 281 (2026), 321–343. For h ≥ 2, every attainable size has a four-element representative in [0,N] with N < 256h³. Translating it to minimum zero preserves the size. Conversely every enumerated triple gives such an integer set. For h = 1 the only size is 4, also realized by {0,1,2,3}.",
+        "revision": "d58c1f1dc00f1934ae6512036103816bb255d65e",
+        "sha256": "33124e93bc5696d2e4ff6e4460edb24c52bb060bf3e9929965c31f7548a94c87"
       },
       "state": "preparing",
       "target_digest": "288224b5f7856456dd9e8774870e9bef9845a7b27e53c15d8aba29400723678e"
